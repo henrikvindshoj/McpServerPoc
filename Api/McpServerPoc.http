@@ -1,0 +1,48 @@
+@McpServerPoc_HostAddress = http://localhost:5020
+@McpEndpoint = {{McpServerPoc_HostAddress}}/mcp
+
+### MCP: Initialize Connection
+POST {{McpEndpoint}}
+Content-Type: application/json
+
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "method": "initialize",
+  "params": {
+    "protocolVersion": "2024-11-05",
+    "capabilities": {},
+    "clientInfo": {
+      "name": "http-client",
+      "version": "1.0.0"
+    }
+  }
+}
+
+### MCP: List Tools
+POST {{McpEndpoint}}
+Content-Type: application/json
+
+{
+  "jsonrpc": "2.0",
+  "id": 2,
+  "method": "tools/list"
+}
+
+### MCP: Call GetHelloWorldMessage Tool
+POST {{McpEndpoint}}
+Content-Type: application/json
+
+{
+  "jsonrpc": "2.0",
+  "id": 3,
+  "method": "tools/call",
+  "params": {
+    "name": "GetHelloWorldMessage",
+    "arguments": {
+      "message": "Test from HTTP Client"
+    }
+  }
+}
+
+###
